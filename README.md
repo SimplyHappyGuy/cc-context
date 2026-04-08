@@ -82,6 +82,7 @@ New session or first message after /clear
 ```
 /cc-search JWT auth
 /cc-show a1b2c3d4
+search history for database design
 /cc-link user-auth      ← view topic evolution timeline across versions
 ```
 
@@ -98,6 +99,7 @@ New session or first message after /clear
 | `/cc-link [keyword]` | Aggregate a topic across versions, show evolution timeline |
 | `/cc-register` | Register project to global index for cross-project search |
 | `/cc-status` | Show installation and usage status for current project |
+| `search history for [...]` | Natural language search — no need to remember command syntax |
 
 ---
 
@@ -188,7 +190,7 @@ MIT
 
 ```bash
 # 1. 将 Skill 克隆到 ~/.claude/skills/
-git clone https://github.com/YOUR_USERNAME/cc-context ~/.claude/skills/cc-context
+git clone https://github.com/SimplyHappyGuy/cc-context ~/.claude/skills/cc-context
 
 # 2. 在你的项目中执行（在 Claude Code 对话中输入）
 /cc-install
