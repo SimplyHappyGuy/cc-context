@@ -1,3 +1,153 @@
+# cc-context — Persistent Context for Claude Code
+
+> **Give Claude Code a memory that survives across sessions.**
+> Snapshot your conversation context by git version, build a keyword index library, and permanently solve the "context wipe" problem in long-running projects.
+
+---
+
+## What problem does this solve?
+
+Sound familiar?
+
+- **Context compressed without warning**: Hundreds of turns of conversation get force-compacted, and Claude suddenly "forgets" the architectural decision you finalized two days ago
+- **Starting a new session**: After `/clear`, you spend 10 minutes re-explaining project background, tech choices, and current progress — all over again
+- **Context window maxed out**: Mid-way through a complex feature, the context fills up and your entire conversation history vanishes
+- **Critical decisions lost**: "Why did we choose JWT over sessions again?" — Claude doesn't know. Neither do you anymore.
+
+**cc-context was built to fix exactly this.**
+
+It creates a lightweight context persistence system inside your project: every `git commit` automatically saves structured raw material; every `/cc-save` has Claude distill the current conversation into a versioned snapshot with a keyword index. No matter how many times your context gets wiped, the essential information is never lost.
+
+---
+
+## Core capabilities
+
+| Capability | Description |
+|------------|-------------|
+| **Auto-archive** | git hook silently saves raw material after every commit — zero interruption |
+| **Smart summary** | Claude distills conversation into structured snapshots (goal / done / problems / decisions / next steps) |
+| **Keyword index** | Multi-dimensional indexing by tech stack, feature module, file path, and decision records |
+| **Auto-restore** | When a new session starts, Claude proactively reads the index and restores your context summary |
+| **History search** | `/cc-search JWT auth` — find a technical decision from two months ago in seconds |
+| **Cross-project search** | Register multiple projects and search across all of them by keyword |
+| **Version timeline** | `/cc-link user-auth` — trace the full evolution of any topic across versions |
+
+---
+
+## Installation
+
+```bash
+# 1. Clone the Skill into ~/.claude/skills/
+git clone https://github.com/SimplyHappyGuy/cc-context ~/.claude/skills/cc-context
+
+# 2. Inside your project, run this in a Claude Code conversation:
+/cc-install
+```
+
+That's it. Everything after that is automatic.
+
+---
+
+## Workflow
+
+### Daily development
+
+```
+Start working
+  └─ Claude auto-detects .cc-context/, restores history summary
+
+Code, chat normally
+
+git commit -m "implement user login"
+  └─ hook auto-saves raw-{hash}.json
+
+/cc-save
+  └─ Claude generates summary + index, writes to .cc-context/
+
+Done for the day
+```
+
+### Restoring context
+
+```
+New session or first message after /clear
+  └─ Claude proactively tells you:
+     "📂 Context restored from history:
+      - Version a1b2c3d4 (2026-04-09): Implemented JWT login, fixed CORS
+      - Next step: user registration endpoint"
+```
+
+### Searching history
+
+```
+/cc-search JWT auth
+/cc-show a1b2c3d4
+/cc-link user-auth      ← view topic evolution timeline across versions
+```
+
+---
+
+## Commands
+
+| Command | Purpose |
+|---------|---------|
+| `/cc-install` | Install git hook and directory structure for current project |
+| `/cc-save` | Manually save current conversation summary as a version snapshot |
+| `/cc-search [keyword]` | Search the keyword index |
+| `/cc-show [hash]` | Display the full context for a specific version |
+| `/cc-link [keyword]` | Aggregate a topic across versions, show evolution timeline |
+| `/cc-register` | Register project to global index for cross-project search |
+| `/cc-status` | Show installation and usage status for current project |
+
+---
+
+## File structure
+
+After installation, your project gets a `.cc-context/` directory (recommended to add to `.gitignore`):
+
+```
+.cc-context/
+├── context-a1b2c3d4.md    # Conversation snapshot for this commit
+├── index-a1b2c3d4.md      # Keyword index for this version
+├── MASTER-INDEX.md         # Cross-version aggregated index (keyword → version → file)
+└── .cc-context-config.json
+```
+
+---
+
+## Design principles
+
+- **No external API calls**: The git hook only saves structured raw material — no API calls, zero impact on your commit flow
+- **Claude handles the intelligence**: Summarization, keyword extraction, and context restoration all happen within the Claude session
+- **Local-first**: All data stays on your machine, nothing is uploaded anywhere
+- **Progressive**: You don't need to `/cc-save` every time — use it when you need it, and it works immediately
+
+---
+
+## Contributing & Feedback
+
+This Skill was designed for power users of Claude Code, and was itself built using Claude Code — `cc-context` used itself during its own development.
+
+If you run into issues, have ideas for improvement, or want to share how you're using it:
+
+- Open an [Issue](../../issues) to describe a problem or suggestion
+- Submit a [PR](../../pulls) to contribute improvements
+- Share useful tips in the Issues section
+
+**This project is actively maintained.** Planned features include:
+- [ ] Auto-link `git commit messages` to context snapshots
+- [ ] MASTER-INDEX visualization (Markdown timeline diagram)
+- [ ] Team collaboration mode (share `.cc-context/` in team repos)
+- [ ] Integration with Claude Code's built-in `/memory` feature
+
+---
+
+## License
+
+MIT
+
+---
+
 # cc-context — Claude Code 上下文持久化 Skill
 
 > **让 Claude Code 拥有跨会话记忆。**
